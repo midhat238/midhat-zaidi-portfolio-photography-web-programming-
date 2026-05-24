@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal — Midhat Zaidi</title>
+  <style>
+/* ===== SHARED STYLES ===== */
+/* ===== FONTS ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+/* ===== VARIABLES ===== */
+:root {
+  --cream: #f5f0e8;
+  --warm-white: #faf7f2;
+  --dark: #1a1714;
+  --mid: #4a4540;
+  --light-text: #9a9490;
+  --accent: #b8783a;
+  --accent-light: #d4965a;
+  --border: #e2ddd6;
+  --shadow: rgba(26,23,20,0.08);
+
+  --serif: 'Playfair Display', Georgia, serif;
+  --serif-body: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', sans-serif;
+
+  --nav-height: 70px;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--warm-white);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-height);
+  background: rgba(250,247,242,0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--dark);
+}
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mid);
+  transition: color 0.25s;
+  position: relative;
+  padding-bottom: 3px;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 1px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--dark);
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+.nav-links a.active {
+  color: var(--accent);
+}
+
+/* Hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 22px; height: 1.5px;
+  background: var(--dark);
+  transition: all 0.3s;
+}
+
+/* ===== PAGE WRAPPER ===== */
+main { padding-top: var(--nav-height); min-height: 100vh; }
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 50px 60px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--warm-white);
+}
+.footer-left .footer-name {
+  font-family: var(--serif);
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.footer-left p {
+  font-size: 0.75rem;
+  color: var(--light-text);
+  letter-spacing: 0.05em;
+}
+.footer-right {
+  font-size: 0.72rem;
+  color: var(--light-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ===== BUTTONS ===== */
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--dark);
+  color: var(--warm-white);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  cursor: pointer;
+  border: none;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-dark:hover { background: var(--mid); transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  color: var(--mid);
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+.btn-outline:hover { border-color: var(--dark); color: var(--dark); }
+
+/* ===== SECTION LABEL ===== */
+.section-label {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--light-text);
+  margin-bottom: 16px;
+}
+.section-label.accent { color: var(--accent); }
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+  padding: 80px 60px 60px;
+  border-bottom: 1px solid var(--border);
+}
+.page-header h1 {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 24px;
+}
+.page-header h1 em {
+  font-style: italic;
+  font-weight: 400;
+}
+.page-header p {
+  font-family: var(--serif-body);
+  font-size: 1.2rem;
+  color: var(--mid);
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+  margin: 28px 0;
+}
+
+/* ===== ANIMATION ===== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  nav { padding: 0 24px; }
+  .nav-links {
+    display: none;
+    position: fixed;
+    top: var(--nav-height);
+    left: 0; right: 0;
+    background: var(--warm-white);
+    flex-direction: column;
+    gap: 0;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li a { display: block; padding: 14px 24px; font-size: 0.8rem; }
+  .nav-toggle { display: flex; }
+  .page-header { padding: 50px 24px 40px; }
+  footer { padding: 40px 24px; flex-direction: column; gap: 16px; align-items: flex-start; }
+}
+
+
+    /* ===== FEATURED POST ===== */
+    .featured-post {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      border-bottom: 1px solid var(--border);
+      min-height: 520px;
+    }
+    .fp-img {
+      position: relative;
+      overflow: hidden;
+    }
+    .fp-photo {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4');
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s ease;
+    }
+    .featured-post:hover .fp-photo { transform: scale(1.03); }
+    .fp-text {
+      padding: 70px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--cream);
+    }
+    .fp-tag {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .fp-flag {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--light-text);
+      margin-bottom: 24px;
+    }
+    .fp-text h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .fp-text p {
+      font-family: var(--serif-body);
+      font-size: 1.1rem;
+      color: var(--mid);
+      line-height: 1.8;
+      margin-bottom: 36px;
+    }
+    .fp-meta {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      color: var(--light-text);
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+    .read-link {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+      cursor: pointer;
+    }
+    .read-link:hover { gap: 10px; }
+
+    /* ===== POST GRID ===== */
+    .posts-section {
+      padding: 70px 60px 90px;
+    }
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px 32px;
+    }
+    .post-card {
+      cursor: pointer;
+    }
+    .post-img {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .post-photo {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s ease;
+    }
+    .post-card:hover .post-photo { transform: scale(1.04); }
+
+    /* Post photo tones */
+    .pp-film {
+      background-image: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df ');
+      background-size: cover;
+      background-position: center;
+    }
+    .pp-street {
+      background-image: url('https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f ');
+      background-size: cover;
+      background-position: center;
+    }
+    .pp-desert {
+      background-image: url('https://images.unsplash.com/photo-1554048612-b6a482bc67e5 ');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .post-cat {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .post-card h3 {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      transition: color 0.25s;
+    }
+    .post-card:hover h3 { color: var(--accent); }
+    .post-card p {
+      font-family: var(--serif-body);
+      font-size: 0.95rem;
+      color: var(--mid);
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+    .post-meta {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      color: var(--light-text);
+      display: flex;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      letter-spacing: 0.04em;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26,23,20,0.8);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--warm-white);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 60px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 24px; right: 28px;
+      background: none; border: none;
+      font-family: var(--sans);
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--mid);
+      line-height: 1;
+    }
+    .modal-box .m-cat {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .modal-box h2 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 400;
+      font-style: italic;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+    .modal-box .m-date {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      color: var(--light-text);
+      margin-bottom: 32px;
+    }
+    .modal-box .divider { margin: 0 0 28px; }
+    .modal-box p {
+      font-family: var(--serif-body);
+      font-size: 1.1rem;
+      color: var(--mid);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+    .modal-box p em { font-style: italic; color: var(--dark); }
+
+    @media (max-width: 900px) {
+      .featured-post { grid-template-columns: 1fr; }
+      .fp-img { height: 280px; }
+      .fp-text { padding: 40px 24px; }
+      .posts-section { padding: 50px 24px 70px; }
+      .posts-grid { grid-template-columns: 1fr; gap: 40px; }
+      .modal-box { padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Midhat Zaidi</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="journal.html">Journal</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+  <div class="page-header">
+    <p class="section-label">Writing</p>
+    <h1>Jour<em>nal</em></h1>
+    <p>Thoughts on photography, process, and seeing the world more carefully.</p>
+  </div>
+
+  <!-- FEATURED POST -->
+  <div class="featured-post">
+    <div class="fp-img fade-up">
+      <div class="fp-photo"></div>
+    </div>
+    <div class="fp-text fade-up">
+      <div class="fp-tag">Technique</div>
+      <div class="fp-flag">— Featured</div>
+      <h2>Finding Light in the Ordinary</h2>
+      <p>There is light everywhere — in the dust on a windowsill, in the steam rising from a morning cup, in the way a curtain billows in the breeze. Photography taught me to stop and look — truly look — at the world I was already living in.</p>
+      <button class="read-link" onclick="openModal('light')">Read → </button>
+      <div class="fp-meta">
+        <span>12 May, 2026</span>
+        <span>4 min read</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST GRID -->
+  <section class="posts-section">
+    <div class="posts-grid">
+
+      <div class="post-card fade-up" onclick="openModal('film')">
+        <div class="post-img">
+          <div class="post-photo pp-film"></div>
+        </div>
+        <div class="post-cat">Philosophy</div>
+        <h3>Why I Shoot Film</h3>
+        <p>In a world of infinite digital frames, choosing to limit yourself to 36 exposures changes how you see. Every frame becomes a considered decision.</p>
+        <div class="post-meta">
+          <span>3 May, 2026</span>
+          <span>5 min read</span>
+        </div>
+      </div>
+
+      <div class="post-card fade-up" style="transition-delay:0.1s" onclick="openModal('street')">
+        <div class="post-img">
+          <div class="post-photo pp-street"></div>
+        </div>
+        <div class="post-cat">Street</div>
+        <h3>Street Photography: On Presence</h3>
+        <p>The best street photographs are not stolen — they are earned through patience, presence, and genuine curiosity about the world around you.</p>
+        <div class="post-meta">
+          <span>20 April, 2026</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+
+      <div class="post-card fade-up" style="transition-delay:0.2s" onclick="openModal('edit')">
+        <div class="post-img">
+          <div class="post-photo pp-desert"></div>
+        </div>
+        <div class="post-cat">Post-Processing</div>
+        <h3>On Editing: Less is More</h3>
+        <p>The edit is where a photograph is completed — but also where many photographers lose their nerve and overwork their images into something unrecognisable.</p>
+        <div class="post-meta">
+          <span>5 April, 2026</span>
+          <span>3 min read</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-left">
+    <div class="footer-name">Midhat Zaidi</div>
+    <p>Photography Portfolio · United Arab Emirates</p>
+  </div>
+  <div class="footer-right">midhatzaidi426@gmail.com</div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const posts = {
+    light: {
+      cat: 'Technique — Featured',
+      title: 'Finding Light in the Ordinary',
+      date: '12 May, 2026',
+      body: `<p>There is light everywhere — in the dust settling on a windowsill, in the steam rising from a morning cup, in the way afternoon sun carves a stripe across an otherwise unremarkable wall.</p>
+      <p>Photography taught me to stop and <em>truly look</em> at the world I was already living in. Before I picked up a camera seriously, I moved through my days with the comfortable inattention we all develop — a blur of familiarity. The camera changed that. Suddenly, everywhere held possibility.</p>
+      <p>The light in ordinary places is different from the light people chase. You don't need to climb a mountain at sunrise or book a flight to a far shore. You need only to pause. To notice the quality of the light falling through your window at 3pm on a Tuesday. To understand that this specific light — this angle, this colour temperature, this shadow — will never happen again in quite this way.</p>
+      <p>That is what makes a photograph urgent. Not the drama of the subject, but the irreversibility of the moment. <em>This moment matters.</em></p>
+      <p>My practice, now, is one of sustained attention. I carry a camera not because I expect to find something spectacular, but because I trust that something worth seeing will appear — and that I will be ready for it.</p>`
+    },
+    film: {
+      cat: 'Philosophy',
+      title: 'Why I Shoot Film',
+      date: '3 May, 2026',
+      body: `<p>When I first started shooting film seriously, people around me thought it was nostalgia — a romantic affectation. They were wrong, though I understand why they thought so.</p>
+      <p>Film changes your relationship with the frame. With 36 exposures on a roll of Portra 400, each click carries a small weight of commitment. You cannot spray and pray. You cannot chimp the LCD and try again. You must <em>decide.</em></p>
+      <p>That constraint, which sounds like a limitation, is actually a teacher. It forces you to visualise the photograph before you take it. To read the light, anticipate the gesture, compose in your mind's eye. In digital, we often photograph and then look. In film, we look and then photograph. The difference is everything.</p>
+      <p>There is also the quality of the light itself. The way film handles highlights — rolling off gently rather than clipping hard — gives an image a softness that feels more truthful to how human vision actually works. Grain, unlike digital noise, has a texture that belongs to the image rather than interrupting it.</p>
+      <p>I shoot digital too, for certain work. But film remains my practice — my daily discipline in attention.</p>`
+    },
+    street: {
+      cat: 'Street',
+      title: 'Street Photography: On Presence',
+      date: '20 April, 2026',
+      body: `<p>People ask how you get good street photographs. The honest answer is: by being fully present in a place, over time, with genuine curiosity.</p>
+      <p>The best street photographs are not stolen. The decisive moment is not a theft — it is a meeting, even if the subject is unaware. When you are truly present on a street, you become part of its rhythm. People sense attention and generosity, even from strangers. They relax. They become themselves.</p>
+      <p>The mistake beginners make is treating street photography as a hunt. They stalk for the unusual, the dramatic, the "interesting." But the street's real gift is the ordinary made luminous — the man eating a sandwich in a patch of sun, the child dragging a parent's hand, the woman pausing mid-stride to look at something only she can see.</p>
+      <p>Presence, not anticipation, is the key. <em>Be there. Really be there.</em> Put the phone away. Stop rehearsing what you will post later. Walk slowly. Let the street come to you.</p>
+      <p>The photograph is the record of your attention. It shows exactly how carefully — or carelessly — you were watching.</p>`
+    },
+    edit: {
+      cat: 'Post-Processing',
+      title: 'On Editing: Less is More',
+      date: '5 April, 2026',
+      body: `<p>The edit is where a photograph is completed. It is also where most photographers lose their nerve.</p>
+      <p>Editing anxiety is understandable. After carrying an image through the capture process — the waiting, the watching, the single decisive click — there is a tremendous pressure to make it better in post. To justify the effort. And so people reach for the sliders.</p>
+      <p>A heavy edit is usually a confession. It says: I didn't quite get what I wanted in camera, so I am compensating in Lightroom. Sometimes this is necessary — light fails, moments are imperfect. But the edit should heal, not transform.</p>
+      <p>My principle is simple: if you can see the edit, it is too much. The viewer should never be aware of the processing. They should only see the photograph — the light, the person, the place — as if they were standing there themselves, in slightly heightened reality.</p>
+      <p>Restraint in editing, like restraint in composition, is a form of confidence. It says: <em>the moment was enough.</em> I trusted it. And so should you.</p>`
+    }
+  };
+
+  function openModal(key) {
+    const post = posts[key];
+    document.getElementById('modalContent').innerHTML = `
+      <div class="m-cat">${post.cat}</div>
+      <h2>${post.title}</h2>
+      <div class="m-date">${post.date}</div>
+      <div class="divider"></div>
+      ${post.body}
+    `;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('modalOverlay') || e.currentTarget.classList.contains('modal-close')) {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+</script>
+</body>
+</html>

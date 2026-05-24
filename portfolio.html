@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Midhat Zaidi</title>
+  <style>
+    /* ===== SHARED STYLES ===== */
+    /* ===== FONTS ===== */
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+    /* ===== VARIABLES ===== */
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf7f2;
+      --dark: #1a1714;
+      --mid: #4a4540;
+      --light-text: #9a9490;
+      --accent: #b8783a;
+      --accent-light: #d4965a;
+      --border: #e2ddd6;
+      --shadow: rgba(26,23,20,0.08);
+
+      --serif: 'Playfair Display', Georgia, serif;
+      --serif-body: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', sans-serif;
+
+      --nav-height: 70px;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--warm-white);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== NAVIGATION ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-height);
+      background: rgba(250,247,242,0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--dark);
+    }
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--mid);
+      transition: color 0.25s;
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--dark);
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    .nav-links a.active { color: var(--accent); }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 22px; height: 1.5px;
+      background: var(--dark);
+      transition: all 0.3s;
+    }
+
+    /* ===== PAGE WRAPPER ===== */
+    main { padding-top: var(--nav-height); min-height: 100vh; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 50px 60px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--warm-white);
+    }
+    .footer-left .footer-name {
+      font-family: var(--serif);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+    .footer-left p {
+      font-size: 0.75rem;
+      color: var(--light-text);
+      letter-spacing: 0.05em;
+    }
+    .footer-right {
+      font-size: 0.72rem;
+      color: var(--light-text);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--dark);
+      color: var(--warm-white);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-dark:hover { background: var(--mid); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: var(--mid);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s;
+    }
+    .btn-outline:hover { border-color: var(--dark); color: var(--dark); }
+
+    /* ===== SECTION LABEL ===== */
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--light-text);
+      margin-bottom: 16px;
+    }
+    .section-label.accent { color: var(--accent); }
+
+    /* ===== PAGE HEADER ===== */
+    .page-header {
+      padding: 80px 60px 60px;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .page-header h1 em {
+      font-style: italic;
+      font-weight: 400;
+    }
+    .page-header p {
+      font-family: var(--serif-body);
+      font-size: 1.2rem;
+      color: var(--mid);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+      margin: 28px 0;
+    }
+
+    /* ===== ANIMATION ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: var(--nav-height);
+        left: 0; right: 0;
+        background: var(--warm-white);
+        flex-direction: column;
+        gap: 0;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li a { display: block; padding: 14px 24px; font-size: 0.8rem; }
+      .nav-toggle { display: flex; }
+      .page-header { padding: 50px 24px 40px; }
+      footer { padding: 40px 24px; flex-direction: column; gap: 16px; align-items: flex-start; }
+    }
+
+    /* ===== FILTERS ===== */
+    .filter-bar {
+      padding: 36px 60px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-btn {
+      font-family: var(--sans);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--mid);
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .filter-btn:hover { border-color: var(--dark); color: var(--dark); }
+    .filter-btn.active {
+      background: var(--dark);
+      color: var(--warm-white);
+      border-color: var(--dark);
+    }
+
+    /* ===== PORTFOLIO GRID ===== */
+    .portfolio-section {
+      padding: 60px 60px 90px;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .photo-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      aspect-ratio: 3/4;
+      background: var(--cream);
+    }
+    .photo-card.landscape { aspect-ratio: 4/3; }
+    .photo-card.wide {
+      grid-column: span 2;
+      aspect-ratio: 16/9;
+    }
+    .photo-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s ease;
+      background-size: cover;
+      background-position: center;
+    }
+    .photo-card:hover .photo-bg { transform: scale(1.05); }
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,23,20,0.75) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+    .photo-card:hover .photo-overlay { opacity: 1; }
+    .photo-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 24px;
+      z-index: 2;
+      color: var(--warm-white);
+      transform: translateY(8px);
+      opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .photo-card:hover .photo-info { transform: translateY(0); opacity: 1; }
+    .photo-cat {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+      margin-bottom: 6px;
+    }
+    .photo-title {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+    }
+
+    /* ===== Upload section ===== */
+    .upload-section {
+      margin-top: 60px;
+      padding: 50px;
+      border: 2px dashed var(--border);
+      text-align: center;
+      background: var(--cream);
+    }
+    .upload-section h3 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+    .upload-section p {
+      font-family: var(--serif-body);
+      font-size: 1rem;
+      color: var(--mid);
+      margin-bottom: 24px;
+    }
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      background: var(--dark);
+      color: var(--warm-white);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .upload-btn:hover { background: var(--mid); }
+    #fileInput { display: none; }
+    .uploaded-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .uploaded-img {
+      aspect-ratio: 1;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .filter-bar, .portfolio-section { padding-left: 24px; padding-right: 24px; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .photo-card.wide { grid-column: span 2; }
+      .uploaded-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .photo-card.wide { grid-column: span 1; aspect-ratio: 4/3; }
+      .uploaded-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Midhat Zaidi</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="portfolio.html" class="active">Portfolio</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="journal.html">Journal</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main>
+  <div class="page-header">
+    <p class="section-label">Work</p>
+    <h1>Port<em>folio</em></h1>
+    <div class="divider"></div>
+    <p>A curated selection of photographs exploring light, emotion, and the world as I see it.</p>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="landscape">Landscape</button>
+    <button class="filter-btn" data-filter="street">Street</button>
+    <button class="filter-btn" data-filter="portrait">Portrait</button>
+    <button class="filter-btn" data-filter="nature">Nature</button>
+    <button class="filter-btn" data-filter="architecture">Architecture</button>
+  </div>
+
+  <section class="portfolio-section">
+    <div class="portfolio-grid" id="photoGrid">
+
+      <!-- 1. Wide landscape — Golden Hour Coast -->
+      <div class="photo-card wide fade-up" data-cat="landscape">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Landscape</div>
+          <div class="photo-title">Golden Hour Coast</div>
+        </div>
+      </div>
+
+      <!-- 2. Street — After the Rain -->
+      <div class="photo-card fade-up" data-cat="street" style="transition-delay:0.05s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Street</div>
+          <div class="photo-title">After the Rain</div>
+        </div>
+      </div>
+
+      <!-- 3. Portrait — The Face in the Hall -->
+      <div class="photo-card fade-up" data-cat="portrait" style="transition-delay:0.1s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Portrait</div>
+          <div class="photo-title">The Face in the Hall</div>
+        </div>
+      </div>
+
+      <!-- 4. Nature — Window to the Valley -->
+      <div class="photo-card fade-up" data-cat="nature" style="transition-delay:0.05s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Nature</div>
+          <div class="photo-title">Window to the Valley</div>
+        </div>
+      </div>
+
+      <!-- 5. Nature — Autumn Peaks -->
+      <div class="photo-card fade-up" data-cat="nature" style="transition-delay:0.1s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Nature</div>
+          <div class="photo-title">Autumn Peaks</div>
+        </div>
+      </div>
+
+      <!-- 6. Architecture landscape — Lines of Light -->
+      <div class="photo-card landscape fade-up" data-cat="architecture" style="transition-delay:0.15s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1000&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Architecture</div>
+          <div class="photo-title">Lines of Light</div>
+        </div>
+      </div>
+
+      <!-- 7. Landscape — Mist Over the Valley -->
+      <div class="photo-card fade-up" data-cat="landscape" style="transition-delay:0.1s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1470770903676-69b98201ea1c?w=800&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Landscape</div>
+          <div class="photo-title">Mist Over the Valley</div>
+        </div>
+      </div>
+
+      <!-- 8. Portrait — Smoke & Pine -->
+      <div class="photo-card fade-up" data-cat="portrait" style="transition-delay:0.15s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1492446845049-9c50cc313f00?w=800&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Portrait</div>
+          <div class="photo-title">Smoke &amp; Pine</div>
+        </div>
+      </div>
+
+      <!-- 9. Street — Street Presence -->
+      <div class="photo-card fade-up" data-cat="street" style="transition-delay:0.2s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Street</div>
+          <div class="photo-title">Street Presence</div>
+        </div>
+      </div>
+
+      <!-- 10. Architecture — Hospital de Sant Pau -->
+      <div class="photo-card fade-up" data-cat="architecture" style="transition-delay:0.1s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1555952517-2e8e729e0b44?w=800&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Architecture</div>
+          <div class="photo-title">Hospital de Sant Pau</div>
+        </div>
+      </div>
+
+      <!-- 11. Wide architecture — City Symmetry -->
+      <div class="photo-card wide fade-up" data-cat="architecture" style="transition-delay:0.15s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1200&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Architecture</div>
+          <div class="photo-title">City Symmetry</div>
+        </div>
+      </div>
+
+      <!-- 12. Street — Neon & Rain -->
+      <div class="photo-card fade-up" data-cat="street" style="transition-delay:0.05s">
+        <div class="photo-bg" style="background-image:url('https://images.unsplash.com/photo-1542435503-956c469947f6?w=800&q=80')"></div>
+        <div class="photo-overlay"></div>
+        <div class="photo-info">
+          <div class="photo-cat">Street</div>
+          <div class="photo-title">Neon &amp; Rain</div>
+        </div>
+      </div>
+
+    </div><!-- end portfolio-grid -->
+
+    <!-- UPLOAD SECTION -->
+    <div class="upload-section">
+      <h3>Add Your Own</h3>
+      <p>Upload photographs to preview them in the gallery.</p>
+      <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+        + Upload Photos
+      </button>
+      <input type="file" id="fileInput" accept="image/*" multiple />
+      <div class="uploaded-grid" id="uploadedGrid"></div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <div class="footer-left">
+    <div class="footer-name">Midhat Zaidi</div>
+    <p>Photography &amp; Visual Storytelling</p>
+  </div>
+  <div class="footer-right">© 2025 All rights reserved</div>
+</footer>
+
+<script>
+  // NAV TOGGLE
+  const navToggle = document.getElementById('navToggle');
+  const navLinks  = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  // FILTER
+  const filterBtns  = document.querySelectorAll('.filter-btn');
+  const photoCards  = document.querySelectorAll('.photo-card');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      photoCards.forEach(card => {
+        const show = filter === 'all' || card.dataset.cat === filter;
+        card.style.display = show ? 'block' : 'none';
+      });
+    });
+  });
+
+  // FADE-UP on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // UPLOAD
+  const fileInput    = document.getElementById('fileInput');
+  const uploadedGrid = document.getElementById('uploadedGrid');
+
+  fileInput.addEventListener('change', (e) => {
+    Array.from(e.target.files).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = document.createElement('img');
+        img.src = ev.target.result;
+        img.className = 'uploaded-img';
+        img.alt = file.name;
+        uploadedGrid.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+  });
+</script>
+</body>
+</html>
